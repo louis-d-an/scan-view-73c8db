@@ -276,7 +276,7 @@ function illitSceneBlocks(target,q,hs){
     const when=hit?clock(hit.start)+' ~ '+clock(hit.end):'';
     const status=states[r.status]||(rev?(match?(match.count>=3?'연속 화면 일치':'유사 화면 · 확인 필요'):(r.checked?'일치 미확인':'대조 대기')):(hit?hit.label:'뚜렷한 후보 없음'));
     if(q&&![r.title,match?.name,status,when].join(' ').toLowerCase().includes(q))continue;
-    const detail=rev?(match?match.count+'개 화면 · '+clock(match.at):'원본 '+r.checked+'편 대조'):(r.light?'1차 탐색만':'장면 후보')+(r.caption?' · 자막 활용':' · 화면 기준');
+    const detail=rev?(r.status==='thumbnail'?'썸네일만 · ':'')+(match?match.count+'개 화면 · '+clock(match.at):'원본 '+r.checked+'편 대조'):(r.light?'1차 탐색만':'장면 후보')+(r.caption?' · 자막 활용':' · 화면 기준');
     const d=document.createElement('div');d.className='card'+(seen[key]?' seen':'');
     const url=hit?r.url+'&t='+hit.start:r.url;
     const src=rev?match?.video:r.id;
