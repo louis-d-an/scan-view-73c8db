@@ -261,7 +261,7 @@ function aceCard(x){
  d.querySelector('.row input').onchange=e=>{if(e.target.checked)seen[x.id]=today();else delete seen[x.id];saveSeen();seenInfo();d.classList.toggle('seen',e.target.checked)};
  return d;
 }
-const ILLIT_SCENES={"hidden":[],"reverse":[],"refs":4};
+const ILLIT_SCENES={"hidden":[{"id":"BMi4dpe_lx4","title":"오늘은 우리가 팬케이크 요리사 🥞","date":"12/24","url":"https://www.youtube.com/watch?v=BMi4dpe_lx4","status":"done","hits":[{"at":9,"label":"혼자 다른 동작","start":5,"end":12}],"light":false,"caption":false},{"id":"9kWvsMCzyCU","title":"ILLIT (아일릿) 'Pop (Holiday Ver.)' Special Film","date":"12/22","url":"https://www.youtube.com/watch?v=9kWvsMCzyCU","status":"done","hits":[{"at":22,"label":"놀란 표정","start":18,"end":28},{"at":121,"label":"멤버 간 반응","start":117,"end":127}],"light":false,"caption":false},{"id":"pOl2D_KoyRQ","title":"Remember that special gift? Guess...🎁","date":"12/22","url":"https://www.youtube.com/watch?v=pOl2D_KoyRQ","status":"done","hits":[],"light":false,"caption":false},{"id":"hdrtLAKvrqA","title":"Special gift is coming on December 25th🎄🎅","date":"12/19","url":"https://www.youtube.com/watch?v=hdrtLAKvrqA","status":"done","hits":[{"at":13,"label":"혼자 다른 동작","start":9,"end":19}],"light":false,"caption":false}],"reverse":[],"refs":4};
 function illitSceneBlocks(target,q,hs){
  const data=ILLIT_SCENES||{};
  const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
