@@ -284,6 +284,8 @@ function radarView(){
   m.appendChild(d);
  };
 
+ // 전체 보기에서만 실시간 세 섹션을 아카이브 앞에 모은다.
+ const liveSections=rb?m:document.createDocumentFragment();
  // ==================== ① 50% 시간차·아카이브 검증 소재 ====================
  if(!rb||rb==='b1'){
   const arch=(RADAR.archive_verified||[]).filter(x=>matchQ([x.group,x.title,x.channel,...(x.angle_labels||[]),x.age_band])&&(!hs||!seen[x.id]));
@@ -313,13 +315,13 @@ function radarView(){
     w.querySelectorAll('input[data-sid]').forEach(cb=>cb.onchange=e=>{const id=cb.dataset.sid;if(e.target.checked)seen[id]=today();else delete seen[id];saveSeen();seenInfo();cb.closest('tr').style.opacity=e.target.checked?'.55':'1'});
     m.appendChild(w)}}
 
-  {const h=document.createElement('h2');h.innerHTML=`🔥 한·일 X 예능·토크·위버스 컷 <small>단순 직캠 제외 · 스토리/리액션 위주 (${xS0.length})</small>`;m.appendChild(h);
-   const g=document.createElement('div');g.className='grid';m.appendChild(g);
+  {const h=document.createElement('h2');h.innerHTML=`🔥 한·일 X 예능·토크·위버스 컷 <small>단순 직캠 제외 · 스토리/리액션 위주 (${xS0.length})</small>`;liveSections.appendChild(h);
+   const g=document.createElement('div');g.className='grid';liveSections.appendChild(g);
    if(!xS0.length)g.innerHTML='<div class="empty">조건에 맞는 X 예능·토크 컷이 없습니다.</div>';
    else xS0.forEach(x=>g.appendChild(xCard(x)));}
 
-  {const h=document.createElement('h2');h.innerHTML=`🚀 일본 에이스 채널 신작 (예능·스토리) <small>최근 ${(RADAR.params&&RADAR.params.ace_hours)||12}시간 내 업로드 (${aceS0.length})</small>`;m.appendChild(h);
-   const g=document.createElement('div');g.className='grid';m.appendChild(g);
+  {const h=document.createElement('h2');h.innerHTML=`🚀 일본 에이스 채널 신작 (예능·스토리) <small>최근 ${(RADAR.params&&RADAR.params.ace_hours)||12}시간 내 업로드 (${aceS0.length})</small>`;liveSections.appendChild(h);
+   const g=document.createElement('div');g.className='grid';liveSections.appendChild(g);
    if(!aceS0.length)g.innerHTML='<div class="empty">최근 에이스 예능·스토리 신작이 없습니다.</div>';
    else aceS0.forEach(x=>g.appendChild(aceCard(x)));}
  }
@@ -333,10 +335,12 @@ function radarView(){
   const aceRed=(RADAR.ace_fresh||[]).filter(x=>x.bucket==='red_ocean'&&matchQ([x.group,x.title,x.channel,x.channel_name])&&(!hs||!seen[x.id]));
   addBucketHead('b3','③ 20%','카운터 앵글 무대/직캠 (JP242 147만 모델)','다무대비교 · 숨은디테일 · 생발소리/라이브 · 무대해프닝 · 무대뒤갭 (실시간 '+(xCa.length+aceCa.length)+' · 검증블루프린트 '+archCa.length+')');
 
-  {const h=document.createElement('h2');h.innerHTML=`🎯 실시간 카운터 앵글 포착 (X + 에이스 신작) <small>시점 비틀기 속성이 감지된 무대·직캠 (${xCa.length+aceCa.length})</small>`;m.appendChild(h);
-   const g=document.createElement('div');g.className='grid';m.appendChild(g);
+  {const h=document.createElement('h2');h.innerHTML=`🎯 실시간 카운터 앵글 포착 (X + 에이스 신작) <small>시점 비틀기 속성이 감지된 무대·직캠 (${xCa.length+aceCa.length})</small>`;liveSections.appendChild(h);
+   const g=document.createElement('div');g.className='grid';liveSections.appendChild(g);
    if(!(xCa.length+aceCa.length))g.innerHTML='<div class="empty">실시간 카운터 앵글 포착 건이 없습니다. 아래 검증 블루프린트를 참고하세요.</div>';
    else{xCa.forEach(x=>g.appendChild(xCard(x)));aceCa.forEach(x=>g.appendChild(aceCard(x)));}}
+
+  if(!rb)note.after(liveSections);
 
   {const h=document.createElement('h2');h.innerHTML=`🧬 카운터 앵글 검증 블루프린트 (1개월+ · 30만+) <small>JP242처럼 다무대비교·디테일·생발소리·해프닝으로 터진 검증 포맷 (${archCa.length})</small>`;m.appendChild(h);
    const g=document.createElement('div');g.className='grid';m.appendChild(g);
